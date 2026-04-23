@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="corporate-clean">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>历史是人打扮过的 — 王国藩与"穷棒子社"</title>
+<link rel="stylesheet" href="./assets/fonts.css">
+<link rel="stylesheet" href="./assets/base.css">
+<link rel="stylesheet" id="theme-link" href="./assets/themes/corporate-clean.css">
+<link rel="stylesheet" href="./assets/animations/animations.css">
+<script src="./assets/animations/fx-runtime.js"></script>
+<style>
+.stamp {
+  display: inline-block;
+  border: 4px solid #c41e3a;
+  color: #c41e3a;
+  padding: 8px 20px;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  transform: rotate(-8deg);
+  opacity: 0.85;
+  position: relative;
+}
+.stamp::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px solid #c41e3a;
+  opacity: 0.3;
+}
+.document-box {
+  background: #f5f0e8;
+  border: 1px solid #d4c9b8;
+  padding: 24px 28px;
+  position: relative;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+  font-family: 'Noto Serif SC', serif;
+}
+.document-box::before {
+  content: '档案';
+  position: absolute;
+  top: -12px;
+  right: 20px;
+  background: #c41e3a;
+  color: #fff;
+  font-size: 11px;
+  padding: 2px 10px;
+  letter-spacing: 0.2em;
+}
+.dark-reveal {
+  background: #0a0a0f !important;
+  color: #e0e0e0 !important;
+}
+.dark-reveal .kicker { color: #ff4444 !important; }
+.dark-reveal h1, .dark-reveal h2, .dark-reveal h3 { color: #f0f0f0 !important; }
+.dark-reveal .card { background: rgba(255,255,255,0.05) !important; border-color: rgba(255,255,255,0.1) !important; }
+.dark-reveal .dim { color: #888 !important; }
+.dark-reveal .dim2 { color: #555 !important; }
+.dark-reveal .gradient-text {
+  background: linear-gradient(135deg, #ff4444, #ff8800, #ffcc00) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+.dark-reveal .divider-accent { background: linear-gradient(90deg, #ff4444, #ff8800) !important; }
+.pulse-dot {
+  width: 12px; height: 12px;
+  background: #e0445a;
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+}
+.tl-dark { position: relative; margin-top: 40px; }
+.tl-dark::before { content: ""; position: absolute; left: 0; right: 0; top: 48px; height: 2px; background: rgba(255,68,68,0.3); }
+.tl-dark .row { display: grid; grid-template-columns: repeat(5,1fr); gap: 16px; align-items: start; }
+.tl-dark .item { position: relative; padding-top: 80px; text-align: center; }
+.tl-dark .dot { position: absolute; top: 36px; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 50%; background: #e0445a; border: 3px solid #1a1a2e; box-shadow: 0 0 12px rgba(255,68,68,0.5); }
+.tl-dark .year { font-size: 13px; color: #e0445a; letter-spacing: .12em; position: absolute; top: 0; left: 0; right: 0; font-weight: 600; }
+.tl-dark h4 { font-size: 16px; color: #f0f0f0; }
+.tl-dark p { font-size: 12px; color: #888; line-height: 1.5; }
+.vs-dark { display: grid; grid-template-columns: 1fr 60px 1fr; gap: 20px; align-items: stretch; margin-top: 24px; }
+.vs-dark .side { padding: 24px; border-radius: 12px; }
+.vs-dark .mid { font-size: 48px; font-weight: 800; color: #555; display: flex; align-items: center; justify-content: center; }
+.vs-dark .fake-side { background: rgba(59,108,255,0.1); border: 1px solid rgba(59,108,255,0.2); }
+.vs-dark .real-side { background: rgba(224,68,90,0.1); border: 1px solid rgba(224,68,90,0.3); }
+.vs-dark h3 { font-size: 22px; }
+.vs-dark .fake-side h3 { color: #6b9fff; }
+.vs-dark .real-side h3 { color: #ff6b7a; }
+.vs-dark ul { padding-left: 18px; font-size: 14px; line-height: 2; }
+.vs-dark .fake-side li { color: #8ab4ff; }
+.vs-dark .fake-side li::marker { color: #3b6cff; }
+.vs-dark .real-side li { color: #ffaaaa; }
+.vs-dark .real-side li::marker { color: #e0445a; }
+.dark-quote {
+  border-left: 4px solid #e0445a;
+  padding: 20px 24px;
+  background: rgba(224,68,90,0.05);
+  margin: 16px 0;
+  font-style: italic;
+  color: #ccc;
+}
+.dark-stat { text-align: center; padding: 20px; }
+.dark-stat .number {
+  font-size: 72px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #ff4444, #ff8800);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+.dark-stat .label { font-size: 16px; color: #888; margin-top: 8px; }
+.warning-flash { animation: warningFlash 2s ease-in-out infinite; }
+@keyframes warningFlash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.red-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(180,0,0,0.15) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+</style>
+</head>
+<body data-themes="corporate-clean,academic-paper,minimal-white,sharp-mono,dracula" data-theme-base="./assets/themes/">
+<div class="deck">
+
+  <!-- 封面 -->
+  <section class="slide is-active" data-title="封面">
+    <div class="deck-header"><span class="eyebrow">历史汇报</span><span class="eyebrow">社会主义改造时期</span></div>
+    <div class="anim-stagger-list">
+      <p class="kicker">八年级历史 · 第5课 三大改造</p>
+      <h1 class="h1 anim-fade-up" data-anim="fade-up">讲社会主义改造时期的<br>一位典型人物事迹——<span class="gradient-text">王国藩</span></h1>
+      <p class="lede">从"三条驴腿"到"整个国家的形象"</p>
+      <div class="row wrap mt-l">
+        <span class="pill pill-accent">农业合作化</span>
+        <span class="pill">穷棒子社</span>
+        <span class="pill">劳动模范</span>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="dim2">历史汇报</span><span class="slide-number" data-current="1" data-total="17"></span></div>
+    <div class="notes">开场白：今天给大家讲一位社会主义改造时期的典型人物——王国藩。这个故事大家可能在课本里读过，但今天我想讲得更完整一些。</div>
+  </section>
+
+  <!-- 目录 -->
+  <section class="slide" data-title="目录">
+    <p class="kicker">Contents · 汇报内容</p>
+    <h2 class="h2">王国藩与"穷棒子社"的故事</h2>
+    <div class="grid g2 mt-l anim-stagger-list" data-anim-target>
+      <div class="card card-accent">
+        <h3>📖 人物与事迹</h3>
+        <h4>王国藩的创业之路</h4>
+        <p class="dim">从23户贫农到全国劳模<br>——"三条驴腿"如何改变了一个村庄</p>
+      </div>
+      <div class="card card-accent">
+        <h3>🔍 历史背景</h3>
+        <h4>社会主义改造的时代浪潮</h4>
+        <p class="dim">农业合作化运动中的典型人物<br>——以及他们背后的故事</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="dim2">历史汇报</span><span class="slide-number" data-current="2" data-total="17"></span></div>
+    <div class="notes">今天主要讲王国藩的故事，以及他所在的时代背景。先了解人物事迹，再看更大的历史图景。</div>
+  </section>
+
+  <!-- PART 1 分隔页 -->
+  <section class="slide center tc" data-title="Part 1">
+    <div style="max-width:780px;margin:0 auto">
+      <p class="kicker anim-fade-down" data-anim="fade-down">人物事迹</p>
+      <h1 class="h1 anim-rise-in" data-anim="rise-in" style="font-size:96px"><span class="gradient-text">王国藩</span>的故事</h1>
+      <div class="divider-accent" style="margin:24px auto"></div>
+      <p class="lede" style="margin:0 auto">从河北遵化县西铺村走出的全国劳模</p>
+    </div>
+    <div class="deck-footer"><span class="dim2">历史汇报</span><span class="slide-number" data-current="3" data-total="17"></span></div>
+    <div class="notes">下面我们正式进入王国藩的故事。先了解他的出身和创业经历。</div>
+  </section>
+
+  <!-- Part 1: 英雄出身 -->
+  <section class="slide" data-title="英雄出身">
+    <p class="kicker">人物背景</p>
+    <h2 class="h2">一个贫苦农民的翻身之路</h2>
+    <div class="grid g2 mt-l">
+      <div class="card anim-fade-left" data-anim="fade-left">
+        <h3>出身贫寒</h3>
+        <p class="dim">王国藩，1919年生于河北遵化县西铺村。雇农出身，从小给地主扛长活、打短工，家里穷到"全家只有一条裤子，谁出门谁穿"。</p>
+        <ul class="mt-m">
+          <li>— 1941年加入中国共产党</li>
+          <li>— 抗战时期参加地方抗日武装</li>
+          <li>— 新中国成立后回乡担任基层干部</li>
+        </ul>
+      </div>
+      <div class="card anim-fade-right" data-anim="fade-right">
+        <h3>时代背景</h3>
+        <p class="dim">1952年，全国土地改革基本完成。农民分到了土地，但单家独户的小农经济难以抵御自然灾害，也无法支撑国家工业化所需的粮食供给。</p>
+        <div class="document-box mt-m" style="font-size:14px">
+          <p>"照毛主席说的，办合作社！"</p>
+          <p class="dim2" style="font-size:12px;margin-top:8px">—— 王国藩串联23户贫农时的原话</p>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="dim2">历史汇报</span><span class="slide-number" data-current="4" data-total="17"></span></div>
+    <div class="notes">王国藩出身雇农，1941年入党，是村里少数"见过世面"的人。新中国成立后回乡担任基层干部。</div>
+  </section>
+
+  <!-- Part 1: 三条驴腿 -->
+  <section class="slide" data-title="三条驴腿">
+    <p class="kicker">创业故事</p>
+    <h2 class="h2">"三条驴腿"闹革命</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div class="card anim-fade-left" data-anim="fade-left" style="flex:1.2">
+        <h3>白手起家</h3>
+        <p class="dim">1952年深秋，王国藩把村里最穷的23户贫雇农组织起来，办起了初级农业生产合作社。</p>
+        <ul class="mt-m" style="line-height:2.2">
+          <li>🌾 全部家当：230亩薄地 + <b>"三条驴腿"</b></li>
+          <li>📝 没有纸，用玉米棒皮记账</li>
+          <li>⛏️ 上山开荒、挖梯田、修水渠</li>
+          <li>💪 "从山上取来"战胜困难</li>
+        </ul>
+        <p class="mt-m dim" style="font-size:14px">所谓"三条驴腿"——社里唯一的一头驴，还有四分之一的使用权属于没有入社的村民，只能用三天，社外还得用一天。</p>
+      </div>
+      <div class="card anim-fade-right" data-anim="fade-right" style="flex:0.8;text-align:center;padding:30px">
+        <div style="font-size:120px;line-height:1;margin-bottom:16px">🐴</div>
+        <div style="font-size:36px;font-weight:900;color:var(--accent)">3/4</div>
+        <p class="dim" style="font-size:14px;margin-top:8px">一头驴的<br>四分之三<br>就是全部家当</p>
+        <div class="stamp mt-l">穷棒子社</div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="dim2">历史汇报</span><span class="slide-number" data-current="5" data-total="17"></span></div>
+    <div class="notes">"三条驴腿"是整个故事中最生动的细节。23户最穷的农民凑在一起，全部家当只有一头驴的四分之三。</div>
+  </section>
+
+  <!-- Part 1: 毛主席表扬 -->
+  <section class="slide center tc" data-title="毛主席表扬">
+    <div style="max-width:900px">
+      <p class="kicker anim-fade-down" data-anim="fade-down">最高荣誉</p>
+      <div class="serif" style="font-size:100px;line-height:.9;color:var(--accent);opacity:.5">"</div>
+      <blockquote class="serif anim-fade-up" data-anim="fade-up" style="font-size:42px;line-height:1.3;margin:-30px 0 20px;font-style:italic;font-weight:600">
+        这就是<span class="gradient-text">我们整个国家的形象</span>。
+      </blockquote>
+      <p class="dim" style="font-size:18px;letter-spacing:.08em;margin-bottom:30px">— 毛泽东，《中国农村的社会主义高潮》按语，1955年</p>
+      <div class="grid g3 mt-l anim-stagger-list" data-anim-target style="max-width:800px;margin-left:auto;margin-right:auto">
+        <div class="card" style="text-align:center">
+          <div style="font-size:48px;font-weight:900;color:var(--accent)">10次</div>
+          <p class="dim" style="font-size:13px">受毛主席接见</p>
+        </div>
+        <div class="card" style="text-align:center">
+          <div style="font-size:48px;font-weight:900;color:var(--accent)">1957</div>
+          <p class="dim" style="font-size:13px">全国首届农业劳动模范</p>
+        </div>
+        <div class="card" style="text-align:center">
+          <div style="font-size:48px;font-weight:900;color:var(--accent)">八届</div>
+          <p class="dim" style="font-size:13px">连续当选全国人大代表</p>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="dim2">历史汇报</span><span class="slide-number" data-current="6" data-total="17"></span></div>
+    <div class="notes">毛泽东在《中国农村的社会主义高潮》按语中高度评价了"穷棒子社"。此后王国藩的名字走出了西铺村，成为全国知名的劳动模范。</div>
+  </section>
+
+  <!-- Part 1: 故事收尾 -->
+  <section class="slide" data-title="故事收尾">
+    <p class="kicker">故事收尾</p>
+    <h2 class="h2">"穷棒子精神"传遍全国</h2>
+    <div class="grid g2 mt-l">
+      <div class="card card-accent anim-fade-left" data-anim="fade-left">
+        <h3>✅ 王国藩的主要成就</h3>
+        <ul style="line-height:2.4;font-size:16px">
+          <li>带领23户贫农，靠"三条驴腿"白手起家</li>
+          <li>合作社第一年就获得大丰收，产量超过单干户</li>
+          <li>合作社迅速扩大，从23户发展到全村入社</li>
+          <li>被毛主席誉为"整个国家的形象"</li>
+          <li>成为全国劳动模范，受到十次接见</li>
+          <li>勤俭办社、艰苦奋斗的"穷棒子精神"传遍全国</li>
+        </ul>
+      </div>
+      <div class="card anim-fade-right" data-anim="fade-right" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px">
+        <div style="font-size:80px;margin-bottom:16px">📖</div>
+        <p class="serif" style="font-size:24px;font-style:italic;color:var(--text-2)">"农业合作化的优越性<br>充分显现"</p>
+        <p class="dim" style="font-size:14px;margin-top:16px">—— 人教版八年级历史课本<br>第5课《三大改造》</p>
+        <div style="margin-top:24px;padding:12px 24px;background:var(--surface-2);border-radius:8px;font-size:13px;color:var(--text-3)">考试要点：<br>记住时间、人物、意义。</div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="dim2">历史汇报</span><span class="slide-number" data-current="7" data-total="17"></span></div>
+    <div class="notes">到这里，王国藩的故事看起来很完整。但请注意——故事停在了最光鲜的时刻。接下来发生的事，课本上没有写。</div>
+  </section>
+
+  <!-- 过渡页 -->
+  <section class="slide center tc dark-reveal" data-title="过渡" style="background:#0a0a0f">
+    <div class="red-overlay"></div>
+    <div style="max-width:800px;position:relative;z-index:2">
+      <div class="pulse-dot" style="margin-bottom:24px"></div>
+      <h1 class="h1 anim-rise-in" data-anim="rise-in" style="font-size:80px;line-height:1.1">
+        但是，<br><span style="background:linear-gradient(135deg,#ff4444,#ff8800);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">如果故事没有停呢？</span>
+      </h1>
+      <p class="lede" style="margin:20px auto 0;color:#888;font-size:20px">教科书合上之后，档案室里还写着什么？</p>
+      <div style="margin-top:40px;font-size:16px;color:#555;letter-spacing:0.1em">以下内容 · 课本上没有</div>
+    </div>
+    <div class="deck-footer"><span class="dim2" style="color:#333">历史汇报</span><span class="slide-number" data-current="8" data-total="17"></span></div>
+    <div class="notes">这里是整个PPT的转折点。从这一页开始，我们进入暗色模式。视觉上的转变，对应着叙事视角的转变。</div>
+  </section>
+
+  <!-- PART 2 分隔页 -->
+  <section class="slide center tc dark-reveal" data-title="Part 2" style="background:#0a0a0f">
+    <div data-fx="matrix-rain" style="position:absolute;inset:0;opacity:0.15;z-index:0"></div>
+    <div style="max-width:780px;margin:0 auto;position:relative;z-index:2">
+      <p class="kicker anim-fade-down" data-anim="fade-down" style="color:#e0445a">Part · 02</p>
+      <h1 class="h1 anim-rise-in" data-anim="rise-in" style="font-size:88px;color:#f0f0f0">
+        档案室里的<span style="background:linear-gradient(135deg,#ff4444,#ff8800);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">另一面</span>
+      </h1>
+      <div class="divider-accent" style="margin:24px auto;background:linear-gradient(90deg,#ff4444,#ff8800)"></div>
+      <p class="lede" style="margin:0 auto;color:#888">第一人称视角 · 深挖疑点 · 看见被遮蔽的历史</p>
+    </div>
+    <div class="deck-footer"><span class="dim2" style="color:#333">历史汇报</span><span class="slide-number" data-current="9" data-total="17"></span></div>
+    <div class="notes">第二部分开始。我们不再是旁观者，而是变成了一个好奇的学生，翻开了一本不该翻开的档案。</div>
+  </section>
+
+  <!-- 疑点1 -->
+  <section class="slide dark-reveal" data-title="疑点一" style="background:#0a0a0f">
+    <div class="red-overlay"></div>
+    <p class="kicker" style="color:#e0445a">第一人称视角 · 疑点 ①</p>
+    <h2 class="h2" style="color:#f0f0f0">"典型"是怎么被<span style="color:#e0445a">选出来</span>的？</h2>
+    <div class="grid g2 mt-l" style="position:relative;z-index:2">
+      <div class="card anim-fade-left" data-anim="fade-left" style="background:rgba(59,108,255,0.08);border-color:rgba(59,108,255,0.2)">
+        <h3 style="color:#6b9fff">📖 教科书暗示</h3>
+        <p style="color:#8ab4ff;font-size:15px;line-height:1.8">王国藩因为办社成绩突出，<b>自然而然</b>地被上级发现，被毛主席表扬，成为全国典型。</p>
+        <p style="color:#555;font-size:13px;margin-top:12px;font-style:italic">"穷棒子社"成立后取得的成绩令人尊重，被毛泽东誉为"我们整个国家的形象"。</p>
+      </div>
+      <div class="card anim-fade-right" data-anim="fade-right" style="background:rgba(224,68,90,0.08);border-color:rgba(224,68,90,0.2)">
+        <h3 style="color:#ff6b7a">🔍 档案里写着</h3>
+        <p style="color:#ffaaaa;font-size:15px;line-height:1.8">1955年，毛泽东亲自主持编辑《中国农村的社会主义高潮》一书，<b>从全国海量材料中有目的地筛选</b>了176篇，并为104篇撰写按语。</p>
+        <p style="color:#ff8888;font-size:14px;margin-top:12px;font-weight:600">王国藩不是"被发现"的——他是"被选中"的。</p>
+        <p style="color:#666;font-size:12px;margin-top:8px">这本书本身就是一场精心策划的宣传行动。</p>
+      </div>
+    </div>
+    <div class="dark-quote" style="position:relative;z-index:2;margin-top:20px">
+      <p style="color:#ccc;font-size:15px">"需要找几个踏实可信、效果看得见的<b style="color:#ff6b7a">样板</b>，来增强大家的信心。王国藩的'穷棒子社'，条件艰苦、基础薄弱，却能做出成绩，<b style="color:#ff6b7a">正好符合这一需要</b>。"</p>
+      <p style="color:#666;font-size:12px;margin-top:8px">—— 历史学者对《中国农村的社会主义高潮》编选动机的分析</p>
+    </div>
+    <div class="deck-footer"><span class="dim2" style="color:#333">历史汇报</span><span class="slide-number" data-current="10" data-total="17"></span></div>
+    <div class="notes">第一个疑点：典型的产生不是自然的，而是有目的的筛选。毛泽东不是被动地"看到"了王国藩的故事，而是主动地在一堆材料里"挑出"了这个最符合政治需要的故事。</div>
+  </section>
+
+  <!-- 疑点2 -->
+  <section class="slide dark-reveal" data-title="疑点二" style="background:#0a0a0f">
+    <div class="red-overlay"></div>
+    <p class="kicker" style="color:#e0445a">第一人称视角 · 疑点 ②</p>
+    <h2 class="h2" style="color:#f0f0f0">教科书<b style="color:#e0445a">选择性地</b>没告诉你什么？</h2>
+    <div class="grid g3 mt-l anim-stagger-list" data-anim-target style="position:relative;z-index:2">
+      <div class="card" style="background:rgba(224,68,90,0.08);border-color:rgba(224,68,90,0.2)">
+        <div style="font-size:36px;margin-bottom:8px">😰</div>
+        <h4 style="color:#ff6b7a">闹退社风潮</h4>
+        <p style="color:#aaa;font-size:13px;line-height:1.7">1956-1957年，全国爆发大规模<b style="color:#ff6b7a">农民闹退社</b>事件。浙江仙居县302个合作社中，235个发生闹事，入社农户从91%<b style="color:#ff6b7a">暴跌到19%</b>。</p>
+      </div>
+      <div class="card" style="background:rgba(224,68,90,0.08);border-color:rgba(224,68,90,0.2)">
+        <div style="font-size:36px;margin-bottom:8px">😤</div>
+        <h4 style="color:#ff6b7a">强迫命令入社</h4>
+        <p style="color:#aaa;font-size:13px;line-height:1.7">河北省委报告承认：基层干部"强迫命令作风是<b style="color:#ff6b7a">日益发展的趋势</b>"。有的社员说："入了社，还不如劳改队。"</p>
+      </div>
+      <div class="card" style="background:rgba(224,68,90,0.08);border-color:rgba(224,68,90,0.2)">
+        <div style="font-size:36px;margin-bottom:8px">😱</div>
+        <h4 style="color:#ff6b7a">闹粮事件</h4>
+        <p style="color:#aaa;font-size:13px;line-height:1.7">河南孟县农民编快板：<b style="color:#ff6b7a">"社会主义真正好，糠面馍也吃不饱"</b>。山东利津县4800余人参与抢粮事件。</p>
+      </div>
+    </div>
+    <div style="position:relative;z-index:2;margin-top:20px;padding:16px 20px;background:rgba(255,68,68,0.05);border-radius:8px;border-left:3px solid #e0445a">
+      <p style="color:#888;font-size:14px">
+        <span class="warning-flash" style="color:#e0445a;font-weight:700">关键问题：</span>
+        <span style="color:#aaa">同一时期，全国有无数个合作社。教科书只给你看了"成功"的那一个。<br>那<b style="color:#ff6b7a">失败</b>的呢？<b style="color:#ff6b7a">被迫</b>的呢？<b style="color:#ff6b7a">饿肚子</b>的呢？</span>
+      </p>
+    </div>
+    <div class="deck-footer"><span class="dim2" style="color:#333">历史汇报</span><span class="slide-number" data-current="11" data-total="17"></span></div>
+    <div class="notes">这是最核心的一页。教科书只给你看了一个精心挑选的"成功样本"，却对同一时期全国范围内的大规模失败和反抗只字不提。这不是"遗漏"，这是"选择"。</div>
+  </section>
+
+  <!-- 疑点3 -->
+  <section class="slide dark-reveal" data-title="疑点三" style="background:#0a0a0f">
+    <div class="red-overlay"></div>
+    <p class="kicker" style="color:#e0445a">第一人称视角 · 疑点 ③</p>
+    <h2 class="h2" style="color:#f0f0f0">教科书<b style="color:#e0445a">到此为止</b>了<br>但王国藩的人生没有</h2>
+    <div class="tl-dark" style="position:relative;z-index:2">
+      <div class="row anim-stagger-list" data-anim-target>
+        <div class="item"><div class="year">1952</div><div class="dot"></div><h4>办社</h4><p>23户贫农<br>"三条驴腿"</p></div>
+        <div class="item"><div class="year">1955</div><div class="dot"></div><h4>被选中</h4><p>写入毛选按语<br>"国家形象"</p></div>
+        <div class="item"><div class="year">1966</div><div class="dot"></div><h4 style="color:#ff6b7a">文革掌权</h4><p>遵化县革委会主任<br>唐山地委书记</p></div>
+        <div class="item"><div class="year">1976</div><div class="dot"></div><h4 style="color:#ff6b7a">停职审查</h4><p>"受到误导"<br>"跟着错误思潮"</p></div>
+        <div class="item"><div class="year">1978</div><div class="dot"></div><h4 style="color:#ff6b7a">免去一切职务</h4><p>从全国典型<br>到"问题干部"</p></div>
+      </div>
+    </div>
+    <div style="position:relative;z-index:2;margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div style="padding:16px;background:rgba(224,68,90,0.08);border-radius:8px;border:1px solid rgba(224,68,90,0.15)">
+        <p style="color:#ff6b7a;font-size:14px;font-weight:700">⚠️ 教科书停在了1957年</p>
+        <p style="color:#888;font-size:13px;margin-top:6px">之后他当了革委会主任、地委书记、省委常委——这些，课本一个字都没写。</p>
+      </div>
+      <div style="padding:16px;background:rgba(224,68,90,0.08);border-radius:8px;border:1px solid rgba(224,68,90,0.15)">
+        <p style="color:#ff6b7a;font-size:14px;font-weight:700">⚠️ 1978年被免一切职务</p>
+        <p style="color:#888;font-size:13px;margin-top:6px">一个被毛主席十次接见的典型，最终被定性为"跟着错误思潮走了一段路"。</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="dim2" style="color:#333">历史汇报</span><span class="slide-number" data-current="12" data-total="17"></span></div>
+    <div class="notes">教科书的故事在1957年戛然而止。但王国藩的人生还在继续。文革中他成了掌权者，1978年又被免去一切职务。</div>
+  </section>
+
+  <!-- 疑点4 -->
+  <section class="slide dark-reveal" data-title="疑点四" style="background:#0a0a0f">
+    <div class="red-overlay"></div>
+    <p class="kicker" style="color:#e0445a">第一人称视角 · 疑点 ④</p>
+    <h2 class="h2" style="color:#f0f0f0">"穷棒子精神"是怎么被<span style="color:#e0445a">制造</span>出来的？</h2>
+    <div class="vs-dark" style="position:relative;z-index:2">
+      <div class="side fake-side anim-fade-left" data-anim="fade-left">
+        <h3>📖 教科书版本</h3>
+        <ul>
+          <li>23户贫农<b>自发</b>组织合作社</li>
+          <li>"照毛主席说的，办合作社！"</li>
+          <li>第一年就获得<b>大丰收</b></li>
+          <li>合作社<b>迅速扩大</b>到全村</li>
+          <li>体现了社会主义的<b>优越性</b></li>
+        </ul>
+      </div>
+      <div class="mid">⟷</div>
+      <div class="side real-side anim-fade-right" data-anim="fade-right">
+        <h3>🔍 更接近真实的版本</h3>
+        <ul>
+          <li>上面派工作组来<b>推动</b>建社</li>
+          <li>很多农民<b>犹豫不决</b>甚至反对</li>
+          <li>丰收有气候因素，也有<b>夸大</b>成分</li>
+          <li>部分农户是<b>被动员</b>入社的</li>
+          <li>典型被<b>有目的地</b>拔高宣传</li>
+        </ul>
+      </div>
+    </div>
+    <div style="position:relative;z-index:2;margin-top:20px;padding:16px 20px;background:rgba(255,136,0,0.08);border-radius:8px;border-left:3px solid #ff8800">
+      <p style="color:#ccc;font-size:15px;line-height:1.7">
+        <span style="color:#ff8800;font-weight:700">学术研究发现：</span>
+        <span style="color:#aaa">"典型一旦被树起来，就会产生双重效果。一方面鼓舞同类群体；另一方面，典型也会被<b style="color:#ff8800">不断拔高</b>，有时甚至被赋予<b style="color:#ff8800">超出其实际经验范围</b>的意义。"</span>
+      </p>
+    </div>
+    <div class="deck-footer"><span class="dim2" style="color:#333">历史汇报</span><span class="slide-number" data-current="13" data-total="17"></span></div>
+    <div class="notes">"穷棒子精神"不是从地里长出来的，是在编辑室里被精心打磨出来的。故事是真的，但被选择性地放大了某些部分、缩小了另一些部分。</div>
+  </section>
+
+  <!-- 灵魂拷问 -->
+  <section class="slide center tc dark-reveal" data-title="灵魂拷问" style="background:#0a0a0f">
+    <div data-fx="starfield" style="position:absolute;inset:0;opacity:0.2;z-index:0"></div>
+    <div style="max-width:900px;position:relative;z-index:2">
+      <p class="kicker anim-fade-down" data-anim="fade-down" style="color:#e0445a">第一人称视角 · 深层追问</p>
+      <h1 class="h1 anim-rise-in" data-anim="rise-in" style="font-size:64px;color:#f0f0f0;line-height:1.2">
+        回头看，<br>你有没有觉得<br><span style="background:linear-gradient(135deg,#ff4444,#ff8800);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">第一部分像是在骗你？</span>
+      </h1>
+      <div style="margin-top:40px;text-align:left;max-width:600px;margin-left:auto;margin-right:auto">
+        <p style="color:#888;font-size:16px;line-height:2">
+          教科书没有<b style="color:#ff6b7a">说谎</b>——<br>
+          它说的每一件事，<b style="color:#aaa">在某种意义上都是真的</b>。<br><br>
+          但它通过<b style="color:#ff6b7a">选择说什么</b>和<b style="color:#ff6b7a">不说什么</b>，<br>
+          塑造了一个<b style="color:#ff6b7a">不完整的真实</b>。<br><br>
+          <span style="color:#555;font-size:14px">这就是"历史是人打扮过的"——<br>不是伪造，是裁剪。</span>
+        </p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="dim2" style="color:#333">历史汇报</span><span class="slide-number" data-current="14" data-total="17"></span></div>
+    <div class="notes">这是全场的情感高潮。不是要否定教科书的一切，而是要让大家意识到：不说谎≠说全部的真。选择性地呈现事实，本身就是一种叙事操控。</div>
+  </section>
+
+  <!-- 数据对比 -->
+  <section class="slide dark-reveal" data-title="数据对比" style="background:#0a0a0f">
+    <div class="red-overlay"></div>
+    <p class="kicker" style="color:#e0445a">第一人称视角 · 数据说话</p>
+    <h2 class="h2" style="color:#f0f0f0">教科书呈现的 vs 档案记录的</h2>
+    <div class="grid g3 mt-l anim-stagger-list" data-anim-target style="position:relative;z-index:2">
+      <div class="dark-stat card" style="background:rgba(59,108,255,0.08);border-color:rgba(59,108,255,0.2)">
+        <div class="number" style="background:linear-gradient(135deg,#3b6cff,#7a5cff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">96.3%</div>
+        <div class="label">1956年底全国入社农户比例</div>
+        <p style="color:#555;font-size:12px;margin-top:6px">教科书引以为豪的数字</p>
+      </div>
+      <div class="dark-stat card" style="background:rgba(224,68,90,0.08);border-color:rgba(224,68,90,0.2)">
+        <div class="number">87.8%</div>
+        <div class="label">其中直接进入高级社的比例</div>
+        <p style="color:#555;font-size:12px;margin-top:6px">跳过了初级社阶段</p>
+      </div>
+      <div class="dark-stat card" style="background:rgba(224,68,90,0.08);border-color:rgba(224,68,90,0.2)">
+        <div class="number">7万户</div>
+        <div class="label">仅广东一省的退社农户</div>
+        <p style="color:#555;font-size:12px;margin-top:6px">1956年底至1957年</p>
+      </div>
+    </div>
+    <div style="position:relative;z-index:2;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div style="padding:16px;background:rgba(59,108,255,0.06);border-radius:8px;border:1px solid rgba(59,108,255,0.12)">
+        <p style="color:#6b9fff;font-size:14px;font-weight:700">📊 教科书强调的</p>
+        <p style="color:#888;font-size:13px;margin-top:6px">"农业合作化的优越性充分显现"<br>"受到了农民自发的欢迎"</p>
+      </div>
+      <div style="padding:16px;background:rgba(224,68,90,0.06);border-radius:8px;border:1px solid rgba(224,68,90,0.12)">
+        <p style="color:#ff6b7a;font-size:14px;font-weight:700">📊 档案记载的</p>
+        <p style="color:#888;font-size:13px;margin-top:6px">"相当多的初级社还来不及巩固，就匆匆忙忙地转为高级社"<br>—— 人民网党史频道</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="dim2" style="color:#333">历史汇报</span><span class="slide-number" data-current="15" data-total="17"></span></div>
+    <div class="notes">用数据说话。96.3%的入社率看起来很漂亮，但87.8%是直接跳到高级社的——这意味着大量农民根本没有经历过初级社的"过渡期"，就被"高级化"了。</div>
+  </section>
+
+  <!-- 结语 -->
+  <section class="slide center tc dark-reveal" data-title="结语" style="background:#0a0a0f">
+    <div data-fx="constellation" style="position:absolute;inset:0;opacity:0.3;z-index:0"></div>
+    <div style="max-width:800px;position:relative;z-index:2">
+      <p class="kicker anim-fade-down" data-anim="fade-down" style="color:#e0445a">结语 · 思考</p>
+      <h1 class="h1 anim-rise-in" data-anim="rise-in" style="font-size:72px;color:#f0f0f0;line-height:1.15">
+        读历史，<br>要读出<span style="background:linear-gradient(135deg,#ff4444,#ff8800);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">字里行间</span>的<br>空白
+      </h1>
+      <div style="margin-top:36px;text-align:left;max-width:560px;margin-left:auto;margin-right:auto">
+        <p style="color:#aaa;font-size:17px;line-height:2">
+          王国藩不是假的。<br>
+          "穷棒子社"也不是假的。<br><br>
+          但一个<b style="color:#ff6b7a">被精心挑选</b>的故事，<br>
+          一个<b style="color:#ff6b7a">被有意截断</b>的时间线，<br>
+          一段<b style="color:#ff6b7a">被选择性遗忘</b>的历史——<br><br>
+          <span style="color:#888">这就是"历史是人打扮过的"。</span>
+        </p>
+      </div>
+      <div style="margin-top:32px;padding:16px 24px;border:1px solid rgba(255,255,255,0.1);border-radius:12px;background:rgba(255,255,255,0.03)">
+        <p style="color:#666;font-size:14px;font-style:italic">"历史是胜利者写的。但历史也是可以被重新阅读的。"</p>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="dim2" style="color:#333">历史汇报</span><span class="slide-number" data-current="16" data-total="17"></span></div>
+    <div class="notes">结尾。不否定王国藩这个人，也不否定那个时代。但我们要学会一件事：当你读到一个"完美"的历史叙事时，先问自己——它省略了什么？</div>
+  </section>
+
+  <!-- Thanks -->
+  <section class="slide center tc dark-reveal" data-title="Thanks" style="background:#0a0a0f">
+    <div style="position:relative;z-index:2">
+      <h1 class="h1 anim-fade-up" data-anim="fade-up" style="font-size:140px;line-height:1">
+        <span style="background:linear-gradient(135deg,#ff4444,#ff8800,#ffcc00);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">谢谢</span>
+      </h1>
+      <p class="lede" style="margin:18px auto 0;color:#888">愿你永远保持对"已知"的怀疑。</p>
+      <div class="row mt-l" style="justify-content:center;gap:32px">
+        <div style="color:#555;font-size:14px">历史汇报</div>
+        <div style="color:#555;font-size:14px">社会主义改造时期</div>
+        <div style="color:#555;font-size:14px">2026</div>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="dim2" style="color:#333">历史汇报</span><span class="slide-number" data-current="17" data-total="17"></span></div>
+    <div class="notes">谢谢大家。如果有问题，欢迎讨论。</div>
+  </section>
+
+</div>
+
+<!-- 移动端导航按钮 -->
+<div id="mobile-nav" style="position:fixed;bottom:16px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 20px;z-index:9999;pointer-events:none">
+  <button id="btn-prev" onclick="mobileNav(-1)" style="pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);color:rgba(255,255,255,.7);font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(255,255,255,.05),inset 0 1px 0 rgba(255,255,255,.1),0 2px 8px rgba(0,0,0,.12);transition:transform .15s,background .15s;user-select:none;-webkit-user-select:none;line-height:1" aria-label="上一页">‹</button>
+  <span id="mobile-page" style="pointer-events:none;font-size:12px;color:rgba(255,255,255,.3);font-weight:600;letter-spacing:.08em">1 / 17</span>
+  <button id="btn-next" onclick="mobileNav(1)" style="pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);color:rgba(255,255,255,.7);font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(255,255,255,.05),inset 0 1px 0 rgba(255,255,255,.1),0 2px 8px rgba(0,0,0,.12);transition:transform .15s,background .15s;user-select:none;-webkit-user-select:none;line-height:1" aria-label="下一页">›</button>
+</div>
+
+<script src="./assets/runtime.js"></script>
+<script>
+(function() {
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  const part2StartIndex = 7;
+  const mobilePage = document.getElementById('mobile-page');
+  const mobileNav_el = document.getElementById('mobile-nav');
+  const btnPrev = document.getElementById('btn-prev');
+  const btnNext = document.getElementById('btn-next');
+
+  function updateTheme(activeIndex) {
+    if (activeIndex >= part2StartIndex) {
+      document.body.style.background = '#0a0a0f';
+      document.body.style.color = '#e0e0e0';
+    } else {
+      document.body.style.background = '';
+      document.body.style.color = '';
+    }
+  }
+
+  function updateMobilePage(activeIndex) {
+    if (mobilePage) mobilePage.textContent = (activeIndex + 1) + ' / ' + total;
+  }
+
+  const observer = new MutationObserver(function(mutations) {
+    mutations.forEach(function(m) {
+      if (m.type === 'attributes' && m.attributeName === 'class') {
+        const activeSlide = document.querySelector('.slide.is-active');
+        if (activeSlide) {
+          const index = Array.from(slides).indexOf(activeSlide);
+          updateTheme(index);
+          updateMobilePage(index);
+        }
+      }
+    });
+  });
+  slides.forEach(function(slide) {
+    observer.observe(slide, { attributes: true });
+  });
+  updateTheme(0);
+  updateMobilePage(0);
+
+  // 移动端点击导航（全局函数）
+  window.mobileNav = function(dir) {
+    const activeSlide = document.querySelector('.slide.is-active');
+    if (!activeSlide) return;
+    const currentIdx = Array.from(slides).indexOf(activeSlide);
+    const nextIdx = Math.max(0, Math.min(total - 1, currentIdx + dir));
+    // 模拟键盘事件触发 runtime.js 的 go()
+    const key = dir > 0 ? 'ArrowRight' : 'ArrowLeft';
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: key, bubbles: true }));
+  };
+
+  // 触摸滑动支持
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let swiping = false;
+
+  document.addEventListener('touchstart', function(e) {
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+    swiping = true;
+  }, { passive: true });
+
+  document.addEventListener('touchend', function(e) {
+    if (!swiping) return;
+    swiping = false;
+    const touchEndX = e.changedTouches[0].screenX;
+    const touchEndY = e.changedTouches[0].screenY;
+    const dx = touchEndX - touchStartX;
+    const dy = touchEndY - touchStartY;
+    // 水平滑动距离 > 50px 且大于垂直距离
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      const key = dx < 0 ? 'ArrowRight' : 'ArrowLeft';
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: key, bubbles: true }));
+    }
+  }, { passive: true });
+
+  // 按钮点击反馈
+  [btnPrev, btnNext].forEach(function(btn) {
+    btn.addEventListener('touchstart', function() {
+      btn.style.transform = 'scale(0.9)';
+    }, { passive: true });
+    btn.addEventListener('touchend', function() {
+      btn.style.transform = 'scale(1)';
+    }, { passive: true });
+  });
+})();
+</script>
+</body></html>
